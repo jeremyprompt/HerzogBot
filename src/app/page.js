@@ -35,7 +35,7 @@ export default function Home() {
   }, []);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ behavior: "auto" });
   };
 
   useEffect(() => {
@@ -82,10 +82,15 @@ export default function Home() {
   if (!showChat) {
     return (
       <div className="landing">
-        <h1>Welcome to the Abyss</h1>
-        <button className="start-btn" onClick={() => setShowChat(true)}>
-          Speak to HerzogBot
-        </button>
+        <div className="landing-slab">
+          <p className="landing-index">01 — Field</p>
+          <div>
+            <h1>Welcome to the Abyss</h1>
+            <button className="start-btn" onClick={() => setShowChat(true)}>
+              Speak to HerzogBot
+            </button>
+          </div>
+        </div>
       </div>
     );
   }
@@ -93,23 +98,32 @@ export default function Home() {
   return (
     <div className="chat-container">
       <div className="chat-left">
+        <header className="masthead">
+          <strong>HerzogBot</strong>
+          <span>Transcript</span>
+        </header>
         <div className="messages">
           {messages.length === 0 ? (
-            <div className="message">
+            <div className="message assistant-message">
+              <span className="message-label">Herzog</span>
               Welcome to the abyss of conversation. What profound thoughts shall we explore today?
             </div>
           ) : (
             messages.map((message, index) => (
-              <div 
-                key={index} 
-                className={`message ${message.role === 'assistant' ? 'assistant-message' : ''}`}
+              <div
+                key={index}
+                className={`message ${message.role === 'assistant' ? 'assistant-message' : 'user-message'}`}
               >
+                <span className="message-label">
+                  {message.role === 'assistant' ? 'Herzog' : 'You'}
+                </span>
                 {message.content}
               </div>
             ))
           )}
           {isLoading && (
-            <div className="message">
+            <div className="message assistant-message">
+              <span className="message-label">Herzog</span>
               Contemplating the depths of your inquiry...
             </div>
           )}
@@ -128,22 +142,27 @@ export default function Home() {
           </button>
         </form>
       </div>
-      <div className="chat-right">
-        {images.map((image, index) => (
-          <div
-            key={image.src}
-            className={`herz-img-container ${index === currentImage ? 'active' : ''}`}
-          >
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              style={{ objectFit: 'cover' }}
-              priority={index === 0}
-            />
-          </div>
-        ))}
-      </div>
+      <aside className="chat-right">
+        <div className="plate-label">
+          <span>Still</span>
+          <span>0{currentImage + 1} / 0{images.length}</span>
+        </div>
+        <div className="plate">
+          {images.map((image, index) => (
+            <div
+              key={image.src}
+              className={`herz-img-container ${index === currentImage ? 'active' : ''}`}
+            >
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                priority={index === 0}
+              />
+            </div>
+          ))}
+        </div>
+      </aside>
     </div>
   );
 }
